@@ -256,6 +256,39 @@ details.acordeao summary::-webkit-details-marker{display:none}
 .tabela-pratica td:first-child{width:28%;font-weight:600;color:var(--ardosia-escura)}
 .aviso-detalhe{font-size:.88rem;color:var(--texto-suave);margin:1.4rem 0 .4rem}
 
+/* ---------- nome e marca ---------- */
+.marca-defs{position:absolute;width:0;height:0;overflow:hidden}
+.citacao-marca{border-left:4px solid var(--ardosia);padding:.6rem 0 .6rem 1.1rem;margin:1rem 0;
+  font-family:var(--serifada);font-style:italic;font-size:1.05rem;color:var(--texto)}
+.citacao-marca cite{display:block;margin-top:.5rem;font-family:var(--sem-serifa);font-style:normal;font-size:.8rem;color:var(--texto-suave)}
+.texto-marca h4{font-size:1.05rem;margin:1.1rem 0 .3rem;color:var(--ardosia-escura)}
+.texto-marca p{font-size:.93rem}
+.chips-marca{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 1rem}
+.chips-marca span{border:1px solid var(--texto);border-radius:99px;padding:.2rem .75rem;font-size:.8rem}
+.conceito{margin-bottom:1rem}
+.conceito h3{margin-top:0}
+.conceito h3 .num{color:var(--texto);margin-right:.35rem}
+.mostras-marca{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.7rem;margin:.8rem 0 .4rem}
+.mostra-marca{border-radius:8px;display:flex;align-items:center;justify-content:center;gap:.9rem;min-height:150px;padding:1.2rem;flex-wrap:wrap}
+.mostra-marca.claro{background:#fff;border:1px solid var(--linha);color:#20303A}
+.mostra-marca.creme{background:#F4F1EA;color:#20303A}
+.mostra-marca.escuro{background:#20303A;color:#F4F1EA}
+.mostra-marca.ardosia{background:#527487;color:#F4F1EA}
+.mostra-marca svg{display:block}
+.mostra-marca .rotulo{flex-basis:100%;text-align:center;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-top:-.3rem}
+.logotipo{display:flex;align-items:center;gap:.75rem}
+.palavra{font-family:var(--sem-serifa);line-height:1.05}
+.palavra b{display:block;font-weight:700;letter-spacing:.16em;font-size:1.05rem}
+.palavra span{display:block;font-weight:600;letter-spacing:.32em;font-size:.72rem;opacity:.75;margin-top:.15rem}
+.tamanhos{display:flex;align-items:flex-end;gap:1rem}
+.so-tipo-a{font-family:var(--sem-serifa);font-weight:700;letter-spacing:.2em;line-height:1.2;font-size:1rem}
+.so-tipo-a span{font-weight:600;letter-spacing:.32em;font-size:.85rem;opacity:.8}
+.so-tipo-b{font-family:var(--sem-serifa);font-weight:700;font-size:1.9rem;line-height:1.1;letter-spacing:-.01em}
+.so-tipo-b small{display:block;font-size:.66rem;font-weight:600;letter-spacing:.24em;margin-top:.55rem;opacity:.75}
+.implica-marca{border-left:5px solid var(--c-alterado);background:var(--f-alterado)}
+.implica-marca h3{margin-top:0}
+.implica-marca li{margin:.3rem 0;font-size:.9rem}
+
 /* ---------- autoria e textos integrais ---------- */
 .painel-autoria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.8rem;
   background:#fff;border:1px solid var(--linha);border-left:5px solid var(--ardosia);border-radius:8px;
@@ -359,8 +392,9 @@ footer.rodape{background:var(--fundo-escuro);color:#C7D4DC;text-align:center;fon
   <button role="tab" data-sep="oficios" aria-selected="false">5 · Ofícios</button>
   <button role="tab" data-sep="fe" aria-selected="false">6 · Fé e Pacto</button>
   <button role="tab" data-sep="perfis" aria-selected="false">7 · O que muda para mim</button>
-  <button role="tab" data-sep="glossario" aria-selected="false">8 · Glossário</button>
-  <button role="tab" data-sep="integrais" aria-selected="false">9 · Textos integrais</button>
+  <button role="tab" data-sep="marca" aria-selected="false">8 · Nome e marca</button>
+  <button role="tab" data-sep="glossario" aria-selected="false">9 · Glossário</button>
+  <button role="tab" data-sep="integrais" aria-selected="false">10 · Textos integrais</button>
 </nav>
 
 <main>
@@ -369,13 +403,17 @@ footer.rodape{background:var(--fundo-escuro);color:#C7D4DC;text-align:center;fon
 <section id="sep-visao" class="separador ativo" role="tabpanel" aria-label="Visão geral">
   <div class="painel-aviso">
     <strong>Este painel apoia a leitura da proposta de revisão dos Estatutos.</strong>
-    <p class="mini suave">Todo o conteúdo provém de dois documentos: os Estatutos vigentes (21 artigos e 2 anexos) e a proposta de revisão (29 artigos e 3 anexos), incluindo o respetivo Anexo Técnico. A proposta destina-se a ser apresentada pelo Presbitério à Assembleia Geral; carece de revisão jurídica e de aprovação por maioria de três quartos dos membros. Os dois textos podem ser lidos na íntegra no separador <button class="ligacao-texto" data-ir="integrais">Textos integrais</button>.</p>
+    <p class="mini suave">Todo o conteúdo provém de dois documentos: os Estatutos vigentes (21 artigos e 2 anexos) e a proposta de revisão (29 artigos e 3 anexos), incluindo o respetivo Anexo Técnico. A proposta destina-se a ser apresentada pelo Presbitério à Assembleia Geral; carece de revisão jurídica e de aprovação por maioria de três quartos dos membros. Os dois textos podem ser lidos na íntegra no separador <button class="ligacao-texto" data-ir="integrais">Textos integrais</button>. À parte, o separador <button class="ligacao-texto" data-ir="marca">Nome e marca</button> apresenta uma proposta autónoma de alteração do nome e da identidade visual.</p>
   </div>
 
   <div class="painel-autoria">
     <div>
       <strong>Uma plataforma aberta a mais propostas.</strong>
       <p class="mini">Esta plataforma pode e deve receber mais propostas de revisão dos Estatutos. Cada nova proposta será integrada nesta comparação, em pé de igualdade com a presente, para apreciação pela Igreja.</p>
+    </div>
+    <div>
+      <strong>Também em apreciação: nome e marca.</strong>
+      <p class="mini">Proposta de passar a chamar a igreja «Igreja Cristã da Vila», com uma nova marca. Ver o separador <button class="ligacao-texto" data-ir="marca">Nome e marca</button>.</p>
     </div>
   </div>
 
@@ -860,7 +898,99 @@ footer.rodape{background:var(--fundo-escuro);color:#C7D4DC;text-align:center;fon
   <div id="painelPerfil" aria-live="polite"></div>
 </section>
 
-<!-- ================= 8. GLOSSÁRIO ================= -->
+<!-- ================= 8. NOME E MARCA ================= -->
+<section id="sep-marca" class="separador" role="tabpanel" aria-label="Nome e marca">
+<svg class="marca-defs" aria-hidden="true" focusable="false">
+  <symbol id="m-capela" viewBox="0 0 62.8 67.6"><path fill="currentColor" fill-rule="evenodd" d="M0 67.6V29.7L31.4 0L62.8 29.7V67.6Z M27.3 24.8H35.5V33.8H44.6V42.1H35.5V56.1H27.3V42.1H18.2V33.8H27.3Z"/></symbol>
+  <symbol id="m-capela-a" viewBox="0 0 69.2 61.1"><path fill="currentColor" fill-rule="evenodd" d="M0 61.1V28.1L34.6 0L69.2 28.1V61.1Z M30.5 22.3H38.8V29.7H47.8V38H38.8V52.8H30.5V38H21.5V29.7H30.5Z"/></symbol>
+  <symbol id="m-capela-b" viewBox="0 0 69.2 61.1"><path fill="currentColor" d="M0 61.1V28.1L34.6 0L69.2 28.1V61.1H38.7V38H47.8V29.7H38.7V20.6H30.5V29.7H21.4V38H30.5V61.1Z"/></symbol>
+  <symbol id="m-traco" viewBox="0 0 63.8 71.2"><g fill="none" stroke="currentColor" stroke-width="4.95" stroke-linecap="round" stroke-linejoin="round"><path d="M3 68.2V30.2L31.9 3L60.8 30.2V68.2Z"/><path d="M31.9 27.8V56.6M20.4 40.1H43.4"/></g></symbol>
+  <symbol id="m-traco-a" viewBox="0 0 80 72"><g fill="none" stroke="currentColor" stroke-width="5.8"><path d="M7 66.4V34.2L40 7L73 34.2V66.4Z"/><path d="M40 26.8V54.8M29.3 35.4H50.8"/></g></symbol>
+  <symbol id="m-traco-b" viewBox="0 0 98.4 72"><g fill="none" stroke="currentColor" stroke-width="5.8"><path d="M16.2 66.4V34.2L49.2 7L82.2 34.2V66.4"/><path d="M3 66.4H95.4"/><path d="M49.2 26.8V54.8M38.5 35.4H59.9"/></g></symbol>
+  <symbol id="m-vila" viewBox="0 0 80.6 43.6"><g fill="currentColor"><path d="M0 43.6V25.1L13.2 13.2L26.4 25.1V43.6Z"/><path d="M54.2 43.6V25.1L67.4 13.2L80.6 25.1V43.6Z"/><path fill-rule="evenodd" d="M23.8 43.6V15.9L40.3 0L56.8 15.9V43.6Z M37 11.9H43.6V19.8H50.2V26.4H43.6V37H37V26.4H30.4V19.8H37Z"/></g></symbol>
+  <symbol id="m-vila-r" viewBox="0 0 82.6 39.5"><g fill="currentColor"><path d="M0 39.5V21.4L10.8 10L21.5 21.4V39.5Z"/><path d="M61.1 39.5V21.4L71.8 10L82.6 21.4V39.5Z"/><path fill-rule="evenodd" d="M28.1 39.5V14.8L41.3 0L54.5 14.8V39.5Z M38 14.8H44.6V20.6H50.4V26.4H44.6V33H38V26.4H32.2V20.6H38Z"/></g></symbol>
+  <symbol id="m-vila-icone" viewBox="27.1 -1 28.4 41.5"><path fill="currentColor" fill-rule="evenodd" d="M28.1 39.5V14.8L41.3 0L54.5 14.8V39.5Z M38 14.8H44.6V20.6H50.4V26.4H44.6V33H38V26.4H32.2V20.6H38Z"/></symbol>
+</svg>
+  <h2>Nome e marca</h2>
+  <p class="intro-seccao">Uma proposta autónoma, que acompanha a revisão dos Estatutos: passar a chamar a igreja <strong>Igreja Cristã da Vila</strong> e adotar uma nova marca. O nome está em ponderação; as marcas são propostas de partida.</p>
+
+  <div class="cartao texto-marca">
+    <p class="mini" style="letter-spacing:.14em;font-weight:700">PROPOSTA</p>
+    <h3 style="margin-top:.2rem">De «Igreja Evangélica do Livramento» para «Igreja Cristã da Vila»</h3>
+    <p><em>Porque sugerimos mudar o nome, e porque não muda aquilo em que cremos.</em></p>
+    <p>Em 1522, Martinho Lutero, um dos principais pais da Reforma Protestante, escreveu:</p>
+    <blockquote class="citacao-marca">«Em primeiro lugar, peço omitir meu nome e não se chamar de luterano, mas cristão. Que é Lutero? A doutrina não é minha. Tampouco fui crucificado em favor de alguém. Em 1 Co 3,4-5 Paulo não quer que os cristãos se chamassem de paulinos ou petrinos, mas cristãos. Que pretensão seria essa de um miserável e fedorento saco de vermes como eu se quisesse que os filhos de Cristo fossem chamados por seu desastrado nome? Que não seja assim, amigo. Vamos extirpar as siglas partidárias e nos chamar de cristãos, de quem temos a doutrina.»<cite>— Martinho Lutero, <em>Uma sincera admoestação a todos os cristãos para que se guardem de tumulto e rebelião</em> (1522)</cite></blockquote>
+    <p>É neste mesmo espírito que apresentamos a proposta de passarmos a chamar-nos Igreja Cristã da Vila. Não se trata de mudar a nossa fé, a nossa história ou a nossa mensagem. Trata-se de as comunicar melhor a quem vive à nossa volta.</p>
+    <h4>Dialogar com a nossa terra</h4>
+    <p>A nossa igreja está enraizada no Livramento, na vila da Azueira. É a estas pessoas, vizinhos, famílias e amigos, que somos enviados. Um nome não é um detalhe: é a primeira palavra que dizemos a quem ainda não nos conhece, e as primeiras palavras ou abrem uma porta ou levantam um muro.</p>
+    <h4>A dificuldade da palavra «evangélica»</h4>
+    <p>Em Portugal, o termo «evangélico» é, para a maioria das pessoas, desconhecido ou associado a realidades muito diversas. Na linguagem, uma palavra carrega sempre o sentido que o outro lhe atribui; e, quando nos apresentamos como «igreja evangélica», muitas vezes criamos, logo à partida, uma barreira com o nosso interlocutor. Essa barreira não deveria existir como impedimento ao avanço do Reino de Deus. O que deve custar a quem ouve é o escândalo da cruz, não uma etiqueta que o afasta antes sequer de nos ouvir.</p>
+    <p>«Cristão», pelo contrário, é uma palavra que quase todos reconhecem e respeitam. Foi assim desde o princípio: <em>«em Antioquia é que os discípulos foram, pela primeira vez, chamados cristãos»</em> (Atos 11:26). Ao afirmarmo-nos como igreja cristã, seremos muito mais facilmente ouvidos e reconhecidos por quem precisa de ouvir o Evangelho.</p>
+    <h4>«Da Vila»: pertencer a este lugar</h4>
+    <p>Chamarmo-nos «da Vila» diz onde estamos e a quem servimos: uma igreja da vila, para a vila. É um nome próximo, simples e enraizado, que fala a linguagem da nossa comunidade.</p>
+    <h4>O que não muda: a nossa herança</h4>
+    <p>Esta proposta não põe de lado a nossa identidade reformada e protestante. Muito pelo contrário, cremos que a devemos conhecer cada vez melhor: a nossa história, aquilo em que acreditamos e aquilo que nos distingue da Igreja Católica Apostólica Romana. Mudar a forma como nos apresentamos não é diluir a nossa fé; é remover um obstáculo desnecessário para que essa fé seja ouvida. Continuaremos a ser, em doutrina e em prática, a mesma igreja, firmada nas Escrituras, no Evangelho da graça e na herança da Reforma.</p>
+    <h4>Ao serviço do Evangelho</h4>
+    <p>O apóstolo Paulo escreveu: <em>«Fiz-me tudo para todos, para, de todos os modos, salvar alguns»</em> (1 Coríntios 9:22). É este o espírito da proposta: não mudar a mensagem, mas remover aquilo que, sem necessidade, a torna mais difícil de ouvir. Se um nome pode abrir portas em vez de as fechar, vale a pena considerá-lo com seriedade e oração.</p>
+    <p>Deixamos isto como proposta, para ser pensada, orada e decidida em conjunto, como igreja. Que o Senhor nos dê sabedoria e unidade neste discernimento.</p>
+  </div>
+
+  <div class="cartao implica-marca" style="margin-top:1rem">
+    <h3>O que implicaria nos Estatutos</h3>
+    <ul style="padding-left:1.2rem">
+      <li>A denominação está fixada no <strong>art. 1.º, n.º 1</strong> («IGREJA EVANGÉLICA DO LIVRAMENTO», sigla «IEL»). Mudar o nome é, por isso, uma alteração aos Estatutos, a aprovar pela Assembleia Geral pela mesma maioria de três quartos — na mesma votação desta revisão ou numa votação própria.</li>
+      <li>O texto da proposta de revisão, tal como está, mantém o nome atual; esta proposta não foi integrada no articulado.</li>
+      <li>A mudança terá de ser registada no Registo Nacional de Pessoas Coletivas, onde a igreja está inscrita como pessoa coletiva religiosa, o que em regra pressupõe um certificado de admissibilidade da nova denominação. Os passos concretos devem ser confirmados na revisão jurídica.</li>
+    </ul>
+  </div>
+
+  <h2 style="margin-top:1.6rem">A marca</h2>
+  <p class="intro-seccao">Caminhos para a nova marca: geométrico e sóbrio, com um motivo de <strong>casa/vila</strong> e uma <strong>cruz discreta</strong>, na paleta ardósia da igreja. O nome está em ponderação; estas são propostas de partida.</p>
+  <div class="chips-marca"><span>Geométrico · minimal</span><span>Casa / Vila</span><span>Cruz integrada</span><span>Maiúsculas espaçadas</span><span>Ardósia + creme</span></div>
+  <div class="cartao conceito">
+    <h3><span class="num">1</span>Capela — a casa com a cruz</h3>
+    <p style="font-size:.92rem">Uma casa geométrica com uma cruz recortada no centro: a «Vila» (casa, lar, ajuntamento) e a «Cristã» (a cruz) numa só forma. Lê-se bem até em tamanho de favicon.</p>
+    <div class="mostras-marca"><div class="mostra-marca claro"><svg width="63" height="68" role="img" aria-label="Símbolo Capela"><use href="#m-capela"/></svg></div><div class="mostra-marca escuro"><svg width="63" height="68" role="img" aria-label="Símbolo Capela, em negativo"><use href="#m-capela"/></svg></div><div class="mostra-marca claro"><div class="logotipo"><svg width="30" height="32" aria-hidden="true"><use href="#m-capela"/></svg><div class="palavra"><b>IGREJA CRISTÃ</b><span>DA VILA</span></div></div></div><div class="mostra-marca escuro"><div class="logotipo"><svg width="30" height="32" aria-hidden="true"><use href="#m-capela"/></svg><div class="palavra"><b>IGREJA CRISTÃ</b><span>DA VILA</span></div></div></div><div class="mostra-marca ardosia"><svg width="63" height="68" role="img" aria-label="Símbolo Capela, variante a ardósia"><use href="#m-capela"/></svg><div class="rotulo">Variante a ardósia</div></div><div class="mostra-marca ardosia"><svg width="24" height="26" role="img" aria-label="Símbolo Capela como ícone"><use href="#m-capela"/></svg><div class="rotulo">Ícone / favicon</div></div></div>
+  </div>
+  <div class="cartao conceito">
+    <h3><span class="num">1.1</span>Capela — versão afinada</h3>
+    <p style="font-size:.92rem">Proporções mais assentes: a casa ficou mais larga e baixa, e o telhado menos inclinado (cerca de 39° em vez de 43°), para se ler como casa e não como seta. A cruz passou a cruz latina — braço horizontal no terço superior — e está no centro ótico da forma, não no centro geométrico. <strong>Variante B</strong>: a haste da cruz desce até ao chão e torna-se uma porta aberta.</p>
+    <div class="mostras-marca"><div class="mostra-marca claro"><svg width="69" height="61" role="img" aria-label="Capela afinada, variante A"><use href="#m-capela-a"/></svg><div class="rotulo">A</div></div><div class="mostra-marca claro"><svg width="69" height="61" role="img" aria-label="Capela afinada, variante B, porta aberta"><use href="#m-capela-b"/></svg><div class="rotulo">B · porta aberta</div></div><div class="mostra-marca escuro"><div class="logotipo"><svg width="34" height="30" aria-hidden="true"><use href="#m-capela-a"/></svg><div class="palavra"><b>IGREJA CRISTÃ</b><span>DA VILA</span></div></div></div><div class="mostra-marca claro"><div class="logotipo"><svg width="34" height="30" aria-hidden="true"><use href="#m-capela-b"/></svg><div class="palavra"><b>IGREJA CRISTÃ</b><span>DA VILA</span></div></div></div><div class="mostra-marca claro"><div class="tamanhos"><svg width="64" height="57" aria-hidden="true"><use href="#m-capela-a"/></svg><svg width="32" height="28" aria-hidden="true"><use href="#m-capela-a"/></svg><svg width="16" height="14" aria-hidden="true"><use href="#m-capela-a"/></svg></div><div class="rotulo">Variante A · 64, 32 e 16 px</div></div><div class="mostra-marca claro"><div class="tamanhos"><svg width="64" height="57" aria-hidden="true"><use href="#m-capela-b"/></svg><svg width="32" height="28" aria-hidden="true"><use href="#m-capela-b"/></svg><svg width="16" height="14" aria-hidden="true"><use href="#m-capela-b"/></svg></div><div class="rotulo">Variante B · 64, 32 e 16 px</div></div></div><p class="mini suave" style="margin-top:.4rem">Esta casa pode também servir de ícone ao conceito 3.1.</p>
+  </div>
+  <div class="cartao conceito">
+    <h3><span class="num">2</span>Capela — traço fino</h3>
+    <p style="font-size:.92rem">A mesma ideia em linha: mais leve e arquitetónica, com a cruz na janela.</p>
+    <div class="mostras-marca"><div class="mostra-marca claro"><svg width="64" height="71" role="img" aria-label="Capela em traço fino"><use href="#m-traco"/></svg></div><div class="mostra-marca escuro"><svg width="64" height="71" role="img" aria-label="Capela em traço fino, em negativo"><use href="#m-traco"/></svg></div><div class="mostra-marca claro"><div class="logotipo"><svg width="30" height="34" aria-hidden="true"><use href="#m-traco"/></svg><div class="palavra"><b>IGREJA CRISTÃ</b><span>DA VILA</span></div></div></div><div class="mostra-marca escuro"><div class="logotipo"><svg width="30" height="34" aria-hidden="true"><use href="#m-traco"/></svg><div class="palavra"><b>IGREJA CRISTÃ</b><span>DA VILA</span></div></div></div></div>
+  </div>
+  <div class="cartao conceito">
+    <h3><span class="num">2.1</span>Traço fino — versão afinada</h3>
+    <p style="font-size:.92rem">As mesmas proporções do 1.1, para que as duas versões pertençam à mesma família (cheia para ícones, em linha para usos maiores). Traço um pouco mais grosso, para aguentar tamanhos pequenos; cantos vivos em vez de arredondados, mais arquitetónico e sóbrio; cruz latina de pontas retas, com o braço no terço superior. <strong>Variante B</strong>: a base prolonga-se numa linha de chão — a casa assente na terra, a vila à volta.</p>
+    <div class="mostras-marca"><div class="mostra-marca claro"><svg width="80" height="72" role="img" aria-label="Traço fino afinado, variante A"><use href="#m-traco-a"/></svg><div class="rotulo">A</div></div><div class="mostra-marca claro"><svg width="98" height="72" role="img" aria-label="Traço fino afinado, variante B, linha de chão"><use href="#m-traco-b"/></svg><div class="rotulo">B · linha de chão</div></div><div class="mostra-marca escuro"><div class="logotipo"><svg width="38" height="34" aria-hidden="true"><use href="#m-traco-a"/></svg><div class="palavra"><b>IGREJA CRISTÃ</b><span>DA VILA</span></div></div></div><div class="mostra-marca claro"><div class="logotipo"><svg width="46" height="34" aria-hidden="true"><use href="#m-traco-b"/></svg><div class="palavra"><b>IGREJA CRISTÃ</b><span>DA VILA</span></div></div></div></div><p class="mini suave" style="margin-top:.4rem">Em linha, o traço tem de engrossar nos tamanhos pequenos (e a variante B não desce a 16 px). Para favicon, a versão cheia (1.1) continua a ser a mais segura.</p>
+  </div>
+  <div class="cartao conceito">
+    <h3><span class="num">3</span>Vila — a igreja no meio das casas</h3>
+    <p style="font-size:.92rem">Um pequeno aglomerado de telhados; a casa central, mais alta, é a igreja (com a cruz). Conta a história da comunidade — a igreja no meio da vila.</p>
+    <div class="mostras-marca"><div class="mostra-marca claro"><svg width="121" height="65" role="img" aria-label="Símbolo Vila"><use href="#m-vila"/></svg></div><div class="mostra-marca escuro"><svg width="121" height="65" role="img" aria-label="Símbolo Vila, em negativo"><use href="#m-vila"/></svg></div><div class="mostra-marca claro"><div class="logotipo"><svg width="62" height="34" aria-hidden="true"><use href="#m-vila"/></svg><div class="palavra"><b>IGREJA CRISTÃ</b><span>DA VILA</span></div></div></div><div class="mostra-marca escuro"><div class="logotipo"><svg width="62" height="34" aria-hidden="true"><use href="#m-vila"/></svg><div class="palavra"><b>IGREJA CRISTÃ</b><span>DA VILA</span></div></div></div></div>
+  </div>
+  <div class="cartao conceito">
+    <h3><span class="num">3.1</span>Vila — versão refinada</h3>
+    <p style="font-size:.92rem">Variante com casas distintas — paredes visíveis e mais espaço entre elas —, mais contida em altura. A igreja fica ao centro, mais alta, com a cruz na janela.</p>
+    <div class="mostras-marca"><div class="mostra-marca claro"><svg width="124" height="59" role="img" aria-label="Vila refinada"><use href="#m-vila-r"/></svg></div><div class="mostra-marca escuro"><svg width="124" height="59" role="img" aria-label="Vila refinada, em negativo"><use href="#m-vila-r"/></svg></div><div class="mostra-marca claro"><div class="logotipo"><svg width="62" height="30" aria-hidden="true"><use href="#m-vila-r"/></svg><div class="palavra"><b>IGREJA CRISTÃ</b><span>DA VILA</span></div></div><div class="rotulo">Logótipo completo</div></div><div class="mostra-marca ardosia"><svg width="22" height="32" role="img" aria-label="Casa central como ícone"><use href="#m-vila-icone"/></svg><div class="rotulo">Ícone / favicon</div></div></div><p class="mini suave" style="margin-top:.4rem">Sugestão de aplicação: a fila das casas como logótipo completo e só a casa central com a cruz como ícone/favicon.</p>
+  </div>
+  <div class="cartao conceito">
+    <h3><span class="num">4</span>Só tipográfico</h3>
+    <p style="font-size:.92rem">Sem símbolo: o nome desenhado com tipografia. Duas variantes — maiúsculas espaçadas (sóbrio) e minúsculas (mais próximo, informal). O ponto do «i» pode tornar-se uma cruz.</p>
+    <div class="mostras-marca"><div class="mostra-marca claro"><div class="so-tipo-a">IGREJA<br>CRISTÃ<br><span>DA VILA</span></div></div><div class="mostra-marca creme"><div class="so-tipo-b">igreja cristã<br>da vila<small>LIVRAMENTO · AZUEIRA</small></div></div></div>
+  </div>
+
+  <div class="cartao" style="border-color:#20303A">
+    <p style="font-size:.9rem"><strong>Notas.</strong> Todas as marcas são vetor (SVG) e escalam sem perder nitidez — podem ser geradas em qualquer tamanho e cor. A paleta segue a da igreja (ardósia <strong>#527487</strong> / quase-preto <strong>#20303A</strong>), com creme (<strong>#F4F1EA</strong>) como fundo alternativo.</p>
+    <p style="font-size:.9rem">A cruz é <strong>geométrica e discreta</strong> — afirma a fé sem recorrer a clipart.</p>
+    <p class="mini suave">Explorações de marca para a Igreja Cristã da Vila · nome ainda em ponderação · derivado do sistema visual de www.iel.pt</p>
+  </div>
+</section>
+
+<!-- ================= 9. GLOSSÁRIO ================= -->
 <section id="sep-glossario" class="separador" role="tabpanel" aria-label="Glossário">
   <h2>Glossário</h2>
   <p class="intro-seccao">Os termos que aparecem nos Estatutos e na proposta, explicados em linguagem corrente. Selecione um termo para ver a definição e o artigo onde consta. Destina-se a quem não tem formação jurídica — nenhuma definição substitui o texto dos documentos.</p>
@@ -871,7 +1001,7 @@ footer.rodape{background:var(--fundo-escuro);color:#C7D4DC;text-align:center;fon
   <div id="listaGlossario"></div>
 </section>
 
-<!-- ================= 9. TEXTOS INTEGRAIS ================= -->
+<!-- ================= 10. TEXTOS INTEGRAIS ================= -->
 <section id="sep-integrais" class="separador" role="tabpanel" aria-label="Textos integrais">
   <h2>Textos integrais</h2>
   <p class="intro-seccao">Leitura corrida dos dois documentos, artigo a artigo, tal como constam das fontes. A comparação, os realces e as notas explicativas encontram-se nos restantes separadores.</p>
