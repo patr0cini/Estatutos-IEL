@@ -1,6 +1,6 @@
 # Estatutos da IEL — Dashboard de comparação
 
-Dashboard de comparação entre os Estatutos vigentes da Igreja Evangélica do Livramento e a proposta de revisão apresentada por José Eduardo Patrocínio: o que mudou, porquê, e o que se ganha, artigo a artigo, com os textos integrais dos dois documentos.
+Dashboard de comparação entre os Estatutos vigentes da Igreja Evangélica do Livramento e a proposta de revisão dos Estatutos: o que mudou, porquê, e o que se ganha, artigo a artigo, com os textos integrais dos dois documentos.
 
 **Documento de trabalho — não constitui estatuto em vigor.** Sujeito a revisão jurídica e a aprovação pela Assembleia Geral.
 
