@@ -359,7 +359,7 @@ footer.rodape{background:var(--fundo-escuro);color:#C7D4DC;text-align:center;fon
   <button role="tab" data-sep="oficios" aria-selected="false">5 · Ofícios</button>
   <button role="tab" data-sep="fe" aria-selected="false">6 · Fé e Pacto</button>
   <button role="tab" data-sep="perfis" aria-selected="false">7 · O que muda para mim</button>
-  <button role="tab" data-sep="questoes" aria-selected="false">8 · Questões em aberto</button>
+  <button role="tab" data-sep="questoes" aria-selected="false">8 · Próximos passos</button>
   <button role="tab" data-sep="glossario" aria-selected="false">9 · Glossário</button>
   <button role="tab" data-sep="integrais" aria-selected="false">10 · Textos integrais</button>
 </nav>
@@ -861,11 +861,10 @@ footer.rodape{background:var(--fundo-escuro);color:#C7D4DC;text-align:center;fon
   <div id="painelPerfil" aria-live="polite"></div>
 </section>
 
-<!-- ================= 8. QUESTÕES EM ABERTO ================= -->
-<section id="sep-questoes" class="separador" role="tabpanel" aria-label="Questões em aberto e próximos passos">
-  <h2>Questões em aberto</h2>
-  <p class="intro-seccao">Nesta versão <strong>não há matérias por decidir</strong>: todas as questões assinaladas ao longo da revisão foram decididas pelo Presbitério e aplicadas ao articulado. Ficam abaixo as matérias que a proposta remete para o Regulamento Interno e os passos até à aprovação.</p>
-  <div id="listaQuestoes"></div>
+<!-- ================= 8. PRÓXIMOS PASSOS ================= -->
+<section id="sep-questoes" class="separador" role="tabpanel" aria-label="Próximos passos">
+  <h2>Próximos passos</h2>
+  <p class="intro-seccao">As matérias que a proposta remete para o Regulamento Interno e os passos até à aprovação.</p>
 
   <h3>Matérias remetidas para o Regulamento Interno</h3>
   <p class="intro-seccao mini">A rever no prazo máximo de doze meses (art. 29.º, n.º 5; Anexo Técnico, §5).</p>
@@ -947,7 +946,7 @@ footer.rodape{background:var(--fundo-escuro);color:#C7D4DC;text-align:center;fon
   <div id="docTecnico" class="cartao leitura" hidden>
     <div class="cab-doc">
       <h3>Anexo Técnico — Notas à proposta</h3>
-      <p class="mini suave"><strong>Não faz parte do articulado; destina-se ao Presbitério.</strong> É deste documento que provêm as justificações apresentadas ao longo do painel — o campo «porquê» de cada artigo, as três peças do controlo financeiro, a tabela dos ofícios e as questões em aberto. Fica aqui na íntegra para que cada afirmação possa ser conferida na fonte.</p>
+      <p class="mini suave"><strong>Não faz parte do articulado; destina-se ao Presbitério.</strong> É deste documento que provêm as justificações apresentadas ao longo do painel — o campo «porquê» de cada artigo, as três peças do controlo financeiro, a tabela dos ofícios e os próximos passos. Fica aqui na íntegra para que cada afirmação possa ser conferida na fonte.</p>
     </div>
     <div id="leituraTecnico"></div>
   </div>
@@ -1818,10 +1817,6 @@ ganha:'A membrasia ganha um compromisso explícito e recíproco; o Anexo Técnic
 abertas:['Integração nos Estatutos: o Anexo Técnico sugere que o Presbitério pondere se pretende o valor normativo pleno (com sindicabilidade disciplinar e rigidez de alteração de ¾), ou a alternativa de aprovar o Pacto por deliberação da Assembleia Geral sem o integrar nos Estatutos (§8.1).']},
 ];
 
-/* ===== Questões em aberto ===== */
-const QUESTOES = [
-];
-
 /* ===== Detalhes dos organogramas =====
    cargos: [nome, descrição, referência, fora?] — «fora» assinala quem não integra o órgão. */
 const ORG_INFO = {
@@ -2597,16 +2592,6 @@ document.querySelectorAll('[data-org]').forEach(b=>b.addEventListener('click',()
   $('#detalheOrg').scrollIntoView({behavior:'smooth',block:'nearest'});
 }));
 
-/* ---------- questões em aberto ---------- */
-$('#listaQuestoes').innerHTML = QUESTOES.length===0 ? `<div class="cartao questao decidida"><h4><span class="cracha novo">Sem questões em aberto</span>Todas as questões assinaladas foram decididas</h4><p>As cinco questões que restavam — maioria nas duas assembleias de dissolução, segunda assinatura em Presbitério de um só membro, base de cálculo das maiorias, quórum da Assembleia e natureza do Conselho Consultivo — foram decididas pelo Presbitério e aplicadas ao articulado. As decisões constam da tabela de decisões incorporadas da proposta e as razões nas notas de cada artigo (arts. 3.º, 5.º, 15.º, 24.º, 25.º, 27.º e 28.º).</p></div>` : QUESTOES.map(q=>{
-  const fechada = !!q.decisao;
-  return `<div class="cartao questao${fechada?' decidida':''}">
-    <h4><span class="cracha ${fechada?'novo':'aberto'}">${fechada?'Decidido':'Em aberto'}</span>${esc(q.t)}<span class="mini suave" style="font-weight:400">· ${esc(q.ref)} · ${esc(q.origem)}</span></h4>
-    <p>${esc(q.d)}</p>
-    ${q.vias?`<p><strong>Vias de resolução:</strong> ${esc(q.vias)}</p>`:''}
-    ${q.decisao?`<p class="dec-questao"><strong>Decisão do Presbitério: </strong>${esc(q.decisao)}</p>`:''}
-    ${q.alerta?`<p class="nota-aberta" style="margin-top:.5rem"><strong>${fechada?'NOTA':'A VERIFICAR'} · </strong>${esc(q.alerta)}</p>`:''}
-  </div>`;}).join('');
 
 /* ---------- texto do Pacto no separador Fé ---------- */
 (function(){
