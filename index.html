@@ -155,37 +155,6 @@ ins.dif{background:var(--diff-ins);color:var(--diff-ins-t);text-decoration:none;
 .legenda-dif del{background:var(--diff-del);color:var(--diff-del-t);text-decoration:line-through;padding:0 3px;border-radius:2px}
 .legenda-dif ins{background:var(--diff-ins);color:var(--diff-ins-t);text-decoration:none;padding:0 3px;border-radius:2px}
 
-/* ---------- organogramas ---------- */
-.grelha-org{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:start}
-.arvore{text-align:center}
-.arvore h3{margin-top:0}
-.no-raiz{margin:0 auto}
-.tronco{width:2px;height:20px;background:#A9BCC7;margin:0 auto}
-.ramo{display:flex;gap:.55rem;justify-content:center;flex-wrap:wrap;position:relative;padding-top:14px}
-.ramo::before{content:"";position:absolute;top:0;left:12%;right:12%;height:2px;background:#A9BCC7}
-.ramo>.no-org::before{content:"";display:block;width:2px;height:12px;background:#A9BCC7;margin:-14px auto 2px}
-.no-org{background:#fff;border:1.6px solid var(--ardosia);border-radius:8px;padding:.5rem .6rem;min-width:118px;max-width:160px;
-  font-size:.8rem;font-weight:600;color:var(--texto);text-align:center}
-.no-org .fn{display:block;font-weight:400;font-size:.7rem;color:var(--texto-suave);margin-top:.15rem}
-.no-org:hover{box-shadow:0 2px 8px rgba(20,35,55,.15)}
-.no-org.raiz{background:var(--fundo-escuro);color:#fff;border-color:var(--fundo-escuro)}
-.no-org.raiz .fn{color:#C7D4DC}
-.no-org.some{border:1.6px dashed var(--c-eliminado);color:var(--c-eliminado);background:var(--f-eliminado)}
-.no-org.surge{border-color:var(--c-novo);background:var(--f-novo);color:var(--c-novo)}
-.no-org.atencao{border:1.6px dashed var(--c-alterado);background:var(--f-alterado);color:var(--c-alterado)}
-.sub-ramo{margin-top:.7rem}
-.detalhe-org{margin-top:1rem;display:none}
-.detalhe-org.visivel{display:block}
-.tit-cargos{font-family:var(--sem-serifa);font-size:.76rem;font-weight:700;letter-spacing:.6px;
-  text-transform:uppercase;color:var(--ardosia);margin:.9rem 0 .4rem;border-bottom:1px solid var(--linha);padding-bottom:.25rem}
-.lista-cargos{list-style:none;display:grid;gap:.4rem}
-.lista-cargos li{background:var(--nevoa);border-left:3px solid var(--ardosia);border-radius:0 6px 6px 0;padding:.5rem .75rem}
-.lista-cargos li.fora{border-left-color:var(--c-alterado);background:var(--f-alterado)}
-.nome-cargo{font-weight:700;font-size:.88rem;color:var(--texto);margin-right:.4rem}
-.ref-cargo{font-size:.74rem;color:var(--texto-suave);white-space:nowrap}
-.desc-cargo{display:block;font-size:.85rem;color:var(--texto);margin-top:.15rem}
-.legenda-org{display:flex;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--texto-suave);margin-top:.9rem}
-.legenda-org span{display:inline-flex;align-items:center;gap:.35rem}
 .amostra{width:14px;height:14px;border-radius:4px;display:inline-block}
 
 /* ---------- fluxo financeiro ---------- */
@@ -357,7 +326,6 @@ footer.rodape{background:var(--fundo-escuro);color:#C7D4DC;text-align:center;fon
   nav.lateral{width:100%;flex:none;flex-direction:row;overflow-x:auto;padding:.45rem .5rem;position:sticky;top:0;z-index:40}
   nav.lateral button{white-space:nowrap;width:auto;border-left:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0}
   nav.lateral button[aria-selected="true"]{border-left:0;border-bottom-color:var(--ardosia)}
-  .grelha-org{grid-template-columns:1fr}
   .colunas-comparacao{grid-template-columns:1fr}
   .texto-artigo{max-height:none}
 }
@@ -388,10 +356,9 @@ footer.rodape{background:var(--fundo-escuro);color:#C7D4DC;text-align:center;fon
   <button role="tab" data-sep="integrais" aria-selected="true">1 · Textos integrais</button>
   <button role="tab" data-sep="visao" aria-selected="false">2 · Visão geral</button>
   <button role="tab" data-sep="artigos" aria-selected="false">3 · Artigo a artigo</button>
-  <button role="tab" data-sep="estrutura" aria-selected="false">4 · Estrutura orgânica</button>
-  <button role="tab" data-sep="oficios" aria-selected="false">5 · Ofícios: Presbitério e Diaconato</button>
-  <button role="tab" data-sep="fe" aria-selected="false">6 · Fé e Pacto</button>
-  <button role="tab" data-sep="marca" aria-selected="false">7 · Nome e marca</button>
+  <button role="tab" data-sep="oficios" aria-selected="false">4 · Ofícios: Presbitério e Diaconato</button>
+  <button role="tab" data-sep="fe" aria-selected="false">5 · Fé e Pacto</button>
+  <button role="tab" data-sep="marca" aria-selected="false">6 · Nome e marca</button>
 </nav>
 
 <main>
@@ -535,51 +502,7 @@ footer.rodape{background:var(--fundo-escuro);color:#C7D4DC;text-align:center;fon
   <div id="listaArtigos"></div>
 </section>
 
-<!-- ================= 4. ESTRUTURA ORGÂNICA ================= -->
-<section id="sep-estrutura" class="separador" role="tabpanel" aria-label="Estrutura orgânica antes e depois">
-  <h2>Estrutura orgânica: antes e depois</h2>
-  <p class="intro-seccao">Selecione qualquer caixa para ver a composição, os cargos que a integram, as competências principais e o que muda. A Assembleia Geral permanece o órgão soberano em ambos os desenhos.</p>
-
-  <div class="grelha-org">
-    <div class="cartao arvore">
-      <h3>Estatutos vigentes</h3>
-      <button class="no-org raiz no-raiz" data-org="v-ag">Assembleia Geral<span class="fn">órgão soberano</span></button>
-      <div class="tronco"></div>
-      <div class="ramo">
-        <button class="no-org" data-org="v-presb">Presbitério<span class="fn">direção da Igreja</span></button>
-        <button class="no-org some" data-org="v-cd">Conselho de Diáconos<span class="fn">deixa de ser órgão; o diaconato mantém-se, como ofício</span></button>
-        <button class="no-org" data-org="v-cfp">CFP<span class="fn">gere finanças e património</span></button>
-        <button class="no-org atencao" data-org="v-cc">Conselho Consultivo<span class="fn">regulado no art. 20.º, omisso na lista do art. 7.º</span></button>
-      </div>
-    </div>
-
-    <div class="cartao arvore">
-      <h3>Proposta de revisão</h3>
-      <button class="no-org raiz no-raiz" data-org="p-ag">Assembleia Geral<span class="fn">órgão soberano</span></button>
-      <div class="tronco"></div>
-      <div class="ramo">
-        <button class="no-org" data-org="p-presb">Presbitério<span class="fn">direção e gestão financeira</span></button>
-        <button class="no-org" data-org="p-cfp">CFP<span class="fn">fiscalização e consulta</span></button>
-        <button class="no-org" data-org="p-cc">Conselho Consultivo<span class="fn">regulado no art. 27.º, fora da lista de órgãos sociais, como no vigente</span></button>
-      </div>
-      <div class="tronco" style="height:14px"></div>
-      <div class="ramo sub-ramo" style="max-width:520px;margin:0 auto">
-        <button class="no-org" data-org="p-diac">Diáconos<span class="fn">ofício por áreas de serviço, sob o Presbitério, não é órgão</span></button>
-        <button class="no-org surge" data-org="p-tes">Tesoureiro<span class="fn">novo: diácono da tesouraria</span></button>
-      </div>
-    </div>
-  </div>
-
-  <div class="legenda-org">
-    <span><span class="amostra" style="background:var(--f-eliminado);border:1.6px dashed var(--c-eliminado)"></span> desaparece (Conselho de Diáconos como órgão; Representante dos Diáconos)</span>
-    <span><span class="amostra" style="background:var(--f-novo);border:1.6px solid var(--c-novo)"></span> aparece (Tesoureiro; capítulo dos oficiais)</span>
-    <span><span class="amostra" style="background:var(--f-alterado);border:1.6px dashed var(--c-alterado)"></span> omissão do texto vigente, corrigida na proposta</span>
-  </div>
-
-  <div id="detalheOrg" class="cartao detalhe-org" aria-live="polite"></div>
-</section>
-
-<!-- ================= 5. OFÍCIOS ================= -->
+<!-- ================= 4. OFÍCIOS ================= -->
 <section id="sep-oficios" class="separador" role="tabpanel" aria-label="Ofícios">
   <h2>Os três ofícios</h2>
   <p class="intro-seccao">O novo Capítulo III (artigos 7.º a 14.º) organiza os oficiais da Igreja em três ofícios.</p>
@@ -675,7 +598,7 @@ footer.rodape{background:var(--fundo-escuro);color:#C7D4DC;text-align:center;fon
   </div>
 </section>
 
-<!-- ================= 6. FÉ E PACTO ================= -->
+<!-- ================= 5. FÉ E PACTO ================= -->
 <section id="sep-fe" class="separador" role="tabpanel" aria-label="Declaração de Fé e Pacto de Membrasia">
   <h2>Declaração de Fé (Anexo 1)</h2>
   <p class="intro-seccao">O Anexo 1 é <strong>substituído integralmente</strong>. A nova Declaração adapta a Confissão de Fé da Convenção Batista do Sul (<em>Baptist Faith and Message</em>, 2000), na versão portuguesa, com adaptações identificadas. Passa de 9 secções para 18 artigos.</p>
@@ -774,7 +697,7 @@ footer.rodape{background:var(--fundo-escuro);color:#C7D4DC;text-align:center;fon
   </div>
 </section>
 
-<!-- ================= 7. NOME E MARCA ================= -->
+<!-- ================= 6. NOME E MARCA ================= -->
 <section id="sep-marca" class="separador" role="tabpanel" aria-label="Nome e marca">
 <svg class="marca-defs" aria-hidden="true" focusable="false">
   <symbol id="m-capela" viewBox="0 0 62.8 67.6"><path fill="currentColor" fill-rule="evenodd" d="M0 67.6V29.7L31.4 0L62.8 29.7V67.6Z M27.3 24.8H35.5V33.8H44.6V42.1H35.5V56.1H27.3V42.1H18.2V33.8H27.3Z"/></symbol>
@@ -1719,95 +1642,6 @@ abertas:['Integração nos Estatutos: cabe ao Presbitério ponderar se pretende 
 
 /* ===== Detalhes dos organogramas =====
    cargos: [nome, descrição, referência, fora?]: «fora» assinala quem não integra o órgão. */
-const ORG_INFO = {
-'v-ag':{t:'Assembleia Geral (vigente)',c:'Órgão soberano, constituído por todos os membros não impedidos de participar (art. 16.º, n.º 1). Competências principais: eleger o Presbitério, a CFP e a Mesa; aprovar contas, orçamento e Regulamento Interno; aprovar a exclusão de membros; alterar os Estatutos (¾).',
-cargos:[
-['Presidente da Mesa','Dirige os trabalhos, no âmbito da Mesa; pode convocar a Assembleia; é perante ele que se toma posse.','art. 16.º, n.os 4 e 5; art. 9.º, n.º 2'],
-['Vice-presidente da Mesa','Integra a Mesa; sem competências próprias distintas no texto.','art. 16.º, n.º 2'],
-['Secretário da Mesa','Integra a Mesa, nos mesmos termos.','art. 16.º, n.º 2'],
-['Substitutos','Eleitos de entre os membros presentes em caso de falta ou impedimento; cessam funções no termo da reunião.','art. 16.º, n.º 3']],
-cargosNota:'A Mesa confere posse aos membros dos órgãos eleitos (art. 16.º, n.º 4, b): na proposta, também aos oficiais.',
-m:'Na proposta mantém a soberania e ganha competências novas: confirmar oficiais e diáconos e deliberar sobre a cessação do Tesoureiro (art. 24.º).'},
-'v-presb':{t:'Presbitério (vigente)',c:'Direção da Igreja, composta por uma pluralidade de membros eleitos de entre os presbíteros reconhecidos pela igreja segundo o padrão bíblico do Anexo 2 (art. 17.º, n.º 2). Competências: governo e direção, representação e atos de administração geral, incluindo gerir pagamentos e receber ofertas.',
-cargos:[
-['Presbíteros','Uma pluralidade de membros, sem distinção entre docentes e regentes. Excecionalmente, existindo um só presbítero reconhecido, a direção é constituída por esse único membro.','art. 17.º, n.º 2'],
-['Quem preside','A responsabilidade de presidir recai sobre o Presbítero com o dom e função pastoral; havendo vários, faz-se nomeação entre pares.','art. 17.º, n.º 3'],
-['Responsável do Presbitério','A sua assinatura é sempre necessária para vincular a Igreja; a segunda assinatura é a do representante do Conselho de Diáconos.','art. 17.º, n.º 5'],
-['Representante','A Igreja é representada ativa e passivamente, em juízo e fora dele, por intermédio do seu Representante.','art. 17.º, n.º 6, c)']],
-cargosNota:'O texto vigente não prevê Pastor Efetivo, Pastor Auxiliar nem Assistente Pastoral, nem distingue presbíteros docentes de regentes, categorias que a proposta introduz no Capítulo III.',
-m:'Na proposta assume expressamente a gestão financeira e patrimonial, com pareceres prévios obrigatórios da CFP; a segunda assinatura passa a outro membro do Presbitério (art. 25.º); e as categorias de pastor passam a ter regime escrito (art. 10.º).'},
-'v-cd':{t:'Conselho de Diáconos (vigente): desaparece como órgão',c:'Órgão que reúne os diáconos. Compete-lhe a organização e funcionamento dos diferentes departamentos e áreas de ação, segundo orientação do Presbitério, operando em estreita colaboração com este e fazendo a ligação com a restante congregação (art. 18.º).',
-cargos:[
-['Membros por inerência','São membros, por inerência, os responsáveis ou líderes dos diversos departamentos, ministérios ou comissões, sem qualquer pronúncia da Assembleia Geral.','art. 18.º, n.º 2'],
-['Representante do Conselho Diaconal','Nomeado pelo próprio Conselho. É a ele que cabe a segunda assinatura em todos os atos e contratos da Igreja: a via pela qual a tesouraria migrou de facto para este cargo.','art. 18.º, n.º 5; art. 17.º, n.º 5', true]],
-cargosNota:'A palavra «tesoureiro» não consta dos Estatutos vigentes: a função não estava atribuída a ninguém.',
-m:'É eliminado como órgão social, mas o diaconato não desaparece: passa a ofício eleito e ordenado, exercido por áreas de serviço. Os responsáveis de ministério não perdem a liderança dos seus ministérios e os diáconos continuam a reunir-se, agora sob convocação e presidência do Presbitério (art. 13.º, n.º 15). Já hoje este Conselho organiza e executa «segundo orientação do Presbitério» (art. 18.º, n.º 3): não tinha poder deliberativo próprio, e a proposta limita-se a escrevê-lo. O que se extingue verdadeiramente é o cargo de Representante dos Diáconos, cujo titular mantém a única função que hoje exerce na tesouraria: a segunda autorização das transferências bancárias. Ver a explicação completa no separador «Ofícios».'},
-'v-cfp':{t:'Comissão de Finanças e Património (vigente)',c:'Órgão com a responsabilidade da gestão financeira e patrimonial (art. 19.º, n.º 1). Elabora a proposta de orçamento; dispõe de autonomia executiva para alterar a execução orçamental até 10% e recorrer ao Fundo de Reserva até 2/3; dá pareceres sobre atos acima de 10% da receita média; apoia a gestão de recursos humanos, equipamentos e frota.',
-cargos:[
-['Membros: mínimo de três','Requisitos: ser membro da IEL há mais de 3 anos, boa reputação financeira, experiência em gestão financeira e visão alargada da igreja e do Reino.','art. 19.º, n.os 11 a 11.3'],
-['Representante da CFP','Nomeado pela própria Comissão.','art. 19.º, n.º 11'],
-['Conselheiros e terceiros','No exercício do seu caráter consultivo, tem conselheiros com experiência no assunto em análise, podendo recorrer pontualmente à colaboração de terceiros.','art. 19.º, n.os 8 e 8.1']],
-cargosNota:'O texto vigente não impede os membros da CFP de exercerem funções de tesouraria ou de movimentarem contas: impedimento que a proposta introduz no art. 26.º, n.º 8.',
-m:'Na proposta deixa de gerir: passa a órgão consultivo e de fiscalização, com pareceres obrigatórios não vinculativos e acesso irrestrito à documentação (art. 26.º).'},
-'v-cc':{t:'Conselho Consultivo (vigente): omisso na lista de órgãos',c:'Órgão não diretivo que vela pelo património moral e espiritual da igreja, emite parecer e aconselha os órgãos sociais quando solicitado. Está regulado no artigo 20.º, mas não consta da lista de órgãos do artigo 7.º.',
-cargos:[
-['Membros: mínimo de cinco','Pessoas de idoneidade moral e espiritual reconhecidas pela Igreja, representativas da diversidade cristã evangélica, de diferentes idades e sexos, sejam ou não membros da IEL.','art. 20.º, n.os 1 e 3'],
-['Designação e mandato','Eleitos pela Assembleia Geral, por proposta do Presbitério, para um mandato de 3 anos.','art. 20.º, n.º 4']],
-cargosNota:'Sendo não diretivo, não tem cargos internos previstos. Reúne quando convocado pelo Presbitério, a pedido de 10 membros da IEL ou de 3 dos seus membros (art. 20.º, n.º 2).',
-m:'A proposta corrige a omissão: passa a constar da lista de órgãos da associação (art. 15.º).'},
-'p-ag':{t:'Assembleia Geral (proposta)',c:'Mantém-se o órgão soberano, constituída por todos os membros que estatutariamente nela não estejam impedidos de participar (art. 24.º, n.º 1). Além das competências atuais, passa a: confirmar a idoneidade e vocação dos candidatos ao oficialato; eleger o Pastor Efetivo, o Pastor Auxiliar e os presbíteros regentes; confirmar os diáconos; e deliberar sobre a cessação de funções do Tesoureiro.',
-cargos:[
-['Presidente da Mesa','Dirige, orienta e disciplina os trabalhos, no âmbito da Mesa; pode convocar a Assembleia. É perante ele que os mandatos se iniciam, com a tomada de posse.','art. 24.º, n.os 4 e 5; art. 17.º, n.º 2'],
-['Vice-presidente da Mesa','Integra a Mesa. Os Estatutos não lhe atribuem competências próprias distintas: as competências são da Mesa enquanto órgão.','art. 24.º, n.º 2'],
-['Secretário da Mesa','Integra a Mesa, nos mesmos termos.','art. 24.º, n.º 2'],
-['Substitutos','Na falta ou impedimento de qualquer membro da Mesa, a Assembleia elege substitutos de entre os membros presentes, que cessam funções no termo da reunião.','art. 24.º, n.º 3']],
-cargosNota:'Compete à Mesa dirigir os trabalhos e representar a Assembleia, decidir sobre protestos e reclamações relativos aos atos eleitorais e conferir posse aos membros dos órgãos eleitos e aos oficiais (art. 24.º, n.º 4).',
-m:'A Mesa passa a conferir posse também aos oficiais, e não só aos membros dos órgãos eleitos (n.º 4, b). O órgão ganha ainda um mecanismo de vigilância: qualquer membro reporta desconformidades com os Estatutos, e o Presbitério informa a Assembleia em cada reunião até à sanação (n.º 11).'},
-'p-presb':{t:'Presbitério (proposta)',c:'Composto por todos os presbíteros em exercício, docentes e regentes, incluindo o Pastor Efetivo e o Pastor Auxiliar (art. 25.º, n.º 2). Competências: governo, representação, administração corrente e ordinária e gestão financeira e patrimonial: autoriza despesas, elabora e executa o orçamento, com pareceres prévios obrigatórios da CFP. Convoca e preside às reuniões diaconais.',
-cargos:[
-['Presbíteros docentes: Pastor Efetivo','Ministro do Evangelho eleito pela Assembleia Geral e instalado na Igreja, a quem cabe presidir ao Presbitério. Mandato de três anos, renovável. Cabe-lhe ainda a supervisão laboral dos funcionários e a orientação e supervisão da liturgia, que lhe é privativa.','art. 10.º, n.os 2, 5 a) e 8; art. 9.º, n.º 5; art. 25.º, n.º 3'],
-['Presbíteros docentes: Pastor Auxiliar','Ministro que, sem jurisdição própria sobre a Igreja, coadjuva o Pastor Efetivo sob a sua direção, com direito de voto na Assembleia Geral. Proposto pelo Presbitério, ouvido o Pastor Efetivo, e eleito pela Assembleia Geral por três anos, renovável.','art. 10.º, n.os 3 e 5 b)'],
-['Presbíteros regentes','Representantes dos membros, por estes eleitos e ordenados, para exercer com os presbíteros docentes o governo e a disciplina, sem prejuízo da autoridade e da responsabilidade que lhes cabem sobre eles. Ministram os sacramentos, tomam parte na ordenação de oficiais e podem representar a Igreja perante instituições associativas quando designados.','art. 12.º'],
-['Responsável do Presbitério','A sua assinatura é sempre necessária para vincular a Igreja em atos e contratos; é também uma das duas autorizações exigidas nas transferências bancárias, a par do Tesoureiro. É designado no âmbito da lista que o Presbitério propõe à Assembleia Geral.','art. 25.º, n.os 5, 6 f) e 9.3'],
-['Representante','A Igreja é representada ativa e passivamente, em juízo e fora dele, por intermédio do seu Representante.','art. 25.º, n.º 6, c)'],
-['Assistente Pastoral','Membro que, aspirando ao presbiterato, exerce funções de apoio ao ministério pastoral sob a direção do Pastor Efetivo. Não é oficial ordenado, NÃO INTEGRA o Presbitério e não tem direito de voto neste órgão: pode participar nas reuniões quando convidado. Designação por um ano, renovável.','art. 10.º, n.os 4 a 4.4', true]],
-cargosNota:'Todos os presbíteros, docentes e regentes, participam em igualdade no governo colegial (art. 7.º, n.º 3). A presidência recai sobre o Pastor Efetivo e, na sua ausência ou impedimento, observa-se o disposto no art. 10.º, n.º 6 (art. 25.º, n.º 3). Excecionalmente, existindo um só presbítero reconhecido, a direção é constituída por esse único membro (n.º 2), caso em que a segunda assinatura nos atos e contratos é prestada pelo Tesoureiro (n.º 5.1).',
-m:'A gestão financeira, hoje formalmente da CFP, passa expressamente para o Presbitério; ao Tesoureiro cabe apenas a segunda autorização das transferências bancárias (n.º 9). A segunda assinatura da Igreja deixa de ser do Representante do Conselho de Diáconos e passa a ser de outro membro do Presbitério (n.º 5), ou, havendo um só presbítero, do Tesoureiro (n.º 5.1). As categorias de pastor e a figura do Assistente Pastoral passam a ter regime escrito (art. 10.º).'},
-'p-cfp':{t:'Comissão de Finanças e Património (proposta)',c:'Órgão consultivo e de fiscalização, sem poderes de gestão (art. 26.º, n.º 1). Pareceres escritos, prévios e obrigatórios (não vinculativos; divergência fundamentada em ata); exame no mínimo trimestral com acesso irrestrito; parecer autónomo sobre as contas; comunica irregularidades ao Presbitério e, sem sanação, à Assembleia Geral.',
-cargos:[
-['Membros: mínimo de três','Eleitos pela Assembleia Geral. Requisitos: ser membro da IEL há mais de 3 anos, boa reputação financeira, experiência em gestão financeira e visão alargada da igreja e do Reino.','art. 24.º, n.º 10 b); art. 26.º, n.os 9 a 9.3'],
-['Representante da CFP','Nomeado pela própria Comissão de entre os seus membros.','art. 26.º, n.º 9'],
-['Conselheiros e terceiros','A pedido do Presbitério, a CFP realiza estudos e análises financeiras, podendo integrar conselheiros com experiência na matéria e recorrer pontualmente à colaboração de terceiros.','art. 26.º, n.º 6']],
-cargosNota:'Incompatibilidade de função: os membros da CFP não podem exercer funções de tesouraria ou de execução financeira, nem movimentar contas bancárias (art. 26.º, n.º 8). Daí que o Tesoureiro não possa integrar a CFP, por autorizar transferências, não por ser diácono.',
-m:'Deixa de gerir e de ter autonomia executiva; ganha independência face a quem gere e um mandato claro de fiscalização.'},
-'p-cc':{t:'Conselho Consultivo (proposta)',c:'Regime materialmente idêntico ao vigente (art. 27.º): órgão não diretivo que vela pelo património moral e espiritual da igreja, emite parecer sobre questões da vida da igreja e aconselha os órgãos sociais, sempre que solicitado.',
-cargos:[
-['Membros: mínimo de cinco','Pessoas de idoneidade moral e espiritual reconhecidas pela Igreja, representativas da diversidade cristã evangélica, de diferentes idades e sexos, que reconheçam o objeto da Igreja, sejam ou não membros da IEL.','art. 27.º, n.os 1 e 3'],
-['Designação e mandato','Eleitos pela Assembleia Geral, por proposta do Presbitério, para um mandato de 3 anos.','art. 27.º, n.º 4']],
-cargosNota:'Sendo um órgão não diretivo, os Estatutos não lhe preveem cargos internos nem presidência própria. Reúne sempre que convocado pelo Presbitério, a pedido de um mínimo de 10 membros da IEL ou de 3 dos seus próprios membros (art. 27.º, n.º 2).',
-m:'Mantém-se fora da lista de órgãos sociais do art. 15.º, como no texto vigente, regendo-se apenas pelo art. 27.º. Incluí-lo na lista tornar-lhe-ia aplicáveis os artigos 16.º a 23.º e a confirmação do art. 4.º, n.º 3, que não lhe assentam: é não diretivo, não tem presidente próprio e admite conselheiros que não são membros da IEL.'},
-'p-diac':{t:'Diáconos (proposta): ofício, não órgão',c:'Ofício de serviço exercido por áreas. Propostos pelo Presbitério e confirmados pela Assembleia Geral por votação secreta; ordenados e investidos pelo Presbitério; mandato de 3 anos; aberto a ambos os sexos. Reúnem sob convocação e presidência do Presbitério, sem poder deliberativo próprio.',
-cargosTitulo:'Áreas de serviço diaconal',
-cargos:[
-['Cuidado dos necessitados','Necessitados, doentes, idosos e viúvas. Os diáconos agem com discrição, mantêm registo escrito dos auxílios e à congregação são comunicados apenas os totais, sem identificar beneficiários nem casos.','art. 13.º, n.os 5 e 9'],
-['Hospitalidade e acolhimento','Área de serviço diaconal.','art. 13.º, n.º 5'],
-['Tesouraria','Área de serviço diaconal cujo titular é o Tesoureiro. O seu exercício é sempre gratuito.','art. 13.º, n.os 5 e 19; art. 25.º, n.º 9'],
-['Recursos materiais e instalações','Área de serviço diaconal.','art. 13.º, n.º 5'],
-['Apoio prático ao culto e às ordenanças','Área de serviço diaconal.','art. 13.º, n.º 5'],
-['Coordenação dos ministérios e departamentos','Passa a ser modo típico de exercício do diaconato.','art. 13.º, n.º 5']],
-cargosNota:'O número de diáconos é variável, em função das áreas que careçam de coordenação; o Presbitério propõe à Assembleia Geral a criação, fusão ou extinção de áreas (art. 13.º, n.º 6). As descrições de funções de cada área constam do Regulamento Interno (n.º 7).',
-m:'Substituem o Conselho Diaconal: cada diácono responde perante o Presbitério pela sua área; a coordenação da execução é diaconal, a orientação estratégica é do Presbitério.'},
-'p-tes':{t:'Tesoureiro (proposta): figura nova',c:'Diácono confirmado pela Assembleia Geral para a área da tesouraria (art. 25.º, n.º 9). A sua única função é dar a segunda autorização das transferências bancárias, a par de um presbítero, confirmando que o pagamento foi autorizado pelo Presbitério e tem documento de despesa (n.os 9.1 e 9.3). Cartão bancário e MB WAY não precisam da sua autorização (n.º 9.2).',
-cargosTitulo:'Regime, limites e apoio',
-cargos:[
-['Incompatibilidades','Não pode ser membro do Presbitério nem da Comissão de Finanças e Património, nem coordenar outra área de serviço diaconal.','art. 25.º, n.os 9 e 9.3.1'],
-['Gratuitidade','A tesouraria é sempre gratuita: não pode ser remunerado a qualquer título pela Igreja, nem acumular com funções remuneradas de secretariado ou de execução financeira.','art. 13.º, n.º 19'],
-['Limites de poder','Não pode autorizar despesa nem contrair obrigações em nome da Igreja, nem sequer despesas correntes. Os pagamentos em que seja interessado são autorizados por dois presbíteros.','art. 25.º, n.os 9.4 e 9.3.2'],
-['O que deixou de fazer','O balancete trimestral à CFP passa para o secretariado; a reconciliação bancária para a CFP; o recebimento das ofertas e os registos ficam com o Presbitério.','art. 25.º, n.os 6, d) e 9.5; art. 26.º, n.º 4, b)'],
-['Substituto interino','Durante uma suspensão preventiva, o Presbitério designa quem assegure interinamente a função, mantendo-se a exigência de dupla autorização nas transferências.','art. 25.º, n.º 9.9']],
-cargosNota:'Na prática atual, o Representante dos Diáconos só assina as transferências bancárias; os pagamentos com cartão e MB WAY não precisam dessa assinatura. A proposta mantém exatamente esse âmbito.',
-m:'Destituição só por deliberação da Assembleia Geral; cessa ainda a pedido, por impossibilidade ou com o termo do mandato, casos em que a Assembleia toma conhecimento; suspensão preventiva pelo Presbitério com convocação obrigatória da AG em 30 dias e caducidade aos 60 (n.os 9.6 a 9.9).'}
-};
 
 /* ===== Textos integrais dos anexos doutrinários =====
    Nós: ['art', título] cabeçalho de secção/artigo; ['txt', texto] parágrafos;
@@ -2160,27 +1994,6 @@ document.addEventListener('keydown',e=>{
     else if(!e.shiftKey && document.activeElement===ultimo){e.preventDefault();primeiro.focus();}
   }
 });
-
-/* ---------- organogramas ---------- */
-document.querySelectorAll('[data-org]').forEach(b=>b.addEventListener('click',()=>{
-  const info = ORG_INFO[b.dataset.org]; if(!info) return;
-  let h = `<h4 style="margin-bottom:.35rem">${esc(info.t)}</h4><p style="font-size:.88rem">${esc(info.c)}</p>`;
-  if(info.cargos && info.cargos.length){
-    h += `<div class="tit-cargos">${esc(info.cargosTitulo||'Cargos e composição')}</div><ul class="lista-cargos">`;
-    h += info.cargos.map(([nome,desc,ref,fora])=>
-      `<li${fora?' class="fora"':''}><span class="nome-cargo">${esc(nome)}</span>
-        <span class="ref-cargo">${esc(ref)}</span>
-        <span class="desc-cargo">${esc(desc)}</span></li>`).join('');
-    h += '</ul>';
-    if(info.cargosNota) h += `<p class="mini suave" style="margin-top:.5rem">${esc(info.cargosNota)}</p>`;
-  }
-  h += `<p style="font-size:.88rem;margin-top:.7rem"><strong>O que muda: </strong>${esc(info.m)}</p>`;
-  if(info.aberto) h += `<div class="nota-aberta" style="margin-top:.7rem"><strong>EM ABERTO · </strong>${esc(info.aberto)}</div>`;
-  $('#detalheOrg').classList.add('visivel');
-  $('#detalheOrg').innerHTML = h;
-  $('#detalheOrg').scrollIntoView({behavior:'smooth',block:'nearest'});
-}));
-
 
 /* ---------- texto do Pacto no separador Fé ---------- */
 (function(){
